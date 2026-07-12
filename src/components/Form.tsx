@@ -10,7 +10,7 @@ const Form = () => {
     const handClickSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         dispatch(putCity(city));
-        setCity('')
+        setCity('');
 
     }
 

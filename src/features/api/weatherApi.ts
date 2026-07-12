@@ -1,16 +1,23 @@
 import {API_KEY, BASE_URL} from "../../utils/constant.ts";
 import {createApi, fetchBaseQuery} from "@reduxjs/toolkit/query/react";
-import type {WeatherResponse} from "../../utils/types.ts";
+import type {WeatherInfo, WeatherResponse} from "../../utils/types.ts";
 
 
 export const weatherApi = createApi({
   reducerPath: 'weatherApi',
   baseQuery: fetchBaseQuery({baseUrl: BASE_URL}),
-  keepUnusedDataFor: 30,
   endpoints: builder => ({
-    getWeatherByCity: builder.query<WeatherResponse, string>({
-      query: (city) => `/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`
-    })
+    getWeatherByCity: builder.query<WeatherInfo, string>({
+      query: (city) => `/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`,
+      keepUnusedDataFor: 30,
+      transformResponse: (data: WeatherResponse) => ({
+        city: data.name,
+        country: data.sys.country,
+        temp: data.main.temp,
+        pressure: data.main.pressure,
+        sunset: data.sys.sunset * 1000
+      })
+    }),
   })
 })
 
